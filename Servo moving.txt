@@ -1,0 +1,36 @@
+from machine import Pin, PWM
+import utime
+
+# Define pins for the servos
+servo_pin_left = Pin(10)
+servo_pin_right = Pin(12)
+
+# Configure PWM for the servos
+servo_pwm_left = PWM(servo_pin_left)
+servo_pwm_left.freq(50)  # Set PWM frequency to 50 Hz
+servo_pwm_right = PWM(servo_pin_right)
+servo_pwm_right.freq(50)  # Set PWM frequency to 50 Hz
+
+# Function to set servo position (angle)
+def set_servo_position(servo_pwm, duty_cycle):
+    servo_pwm.duty_u16(duty_cycle)  # Set duty cycle for PWM signal
+    utime.sleep(1)  # Wait for the servo to reach the position
+
+# Main loop to move servos back and forth
+while True:
+    # Move servos to one position (e.g., 0 degrees)
+    print("Moving to 0 degrees")
+    set_servo_position(servo_pwm_left, 2000)  # Move left servo to 0 degrees
+    set_servo_position(servo_pwm_right, 2000)  # Move right servo to 0 degrees
+    
+    # Wait for 2 seconds at this position
+    utime.sleep(2)
+
+    # Move servos to the other position (e.g., 180 degrees)
+    print("Moving to 180 degrees")
+    set_servo_position(servo_pwm_left, 8000)  # Move left servo to 180 degrees
+    set_servo_position(servo_pwm_right, 8000)  # Move right servo to 180 degrees
+    
+    # Wait for 2 seconds at this position
+    utime.sleep(2)
+
