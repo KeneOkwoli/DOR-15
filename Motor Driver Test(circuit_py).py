@@ -4,6 +4,7 @@ import busio
 import time
 from adafruit_pca9685 import PCA9685
 from adafruit_motor import servo
+from adafruit_servokit import ServoKit
 
 # Initialize I2C bus using GP21 for SCL and GP20 for SDA
 i2c = busio.I2C(board.GP21, board.GP20)  # SCL, SDA pins on the Pico
@@ -14,7 +15,7 @@ pca.frequency = 50  # Set the PWM frequency to 50Hz (good for servos)
 
 # Create servo objects
 servos = []
-servo_channels = [0, 1, 2, 3, 4, 5,6,]  # Channels where servos are connected
+servo_channels = [0, 1, 2, 3, 4, 5,6,7,8,9,10,11,12]  # Channels where servos are connected
 
 # Initialize servos
 for channel in servo_channels:
