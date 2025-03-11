@@ -12,41 +12,26 @@ pca = PCA9685(i2c)
 pca.frequency = 50  # Set the PWM frequency to 50Hz (good for servos)
 
 # Define all servo channel assignments
-servo_channels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+servo_channels = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 
-# Create a dictionary to store servo objects with meaningful names
+# Create a dictionary to store servo objects with meaningful names - initialized directly
 servo_dict = {
-    "left_wing": None,   # channel 0
-    "right_wing": None,  # channel 1
-    "servo11": None,     # channel 2
-    "servo12": None,     # channel 3
-    "servo9": None,      # channel 4
-    "servo1": None,      # channel 5
-    "servo10": None,     # channel 6
-    "servo2": None,      # channel 7
-    "servo8": None,      # channel 8
-    "servo7": None,      # channel 9
-    "servo4": None,      # channel 10
-    "servo3": None,      # channel 11
-    "servo5": None,      # channel 12
-    "servo6": None       # channel 13
+    "left_wing": servo.Servo(pca.channels[0]),   # channel 0
+    "right_wing": servo.Servo(pca.channels[1]),  # channel 1
+    "servo11": servo.Servo(pca.channels[2]),     # channel 2
+    "servo12": servo.Servo(pca.channels[3]),     # channel 3
+    "servo9": servo.Servo(pca.channels[4]),      # channel 4
+    "servo1": servo.Servo(pca.channels[5]),      # channel 5
+    "servo10": servo.Servo(pca.channels[6]),     # channel 6
+    "servo2": servo.Servo(pca.channels[7]),      # channel 7
+    "servo8": servo.Servo(pca.channels[8]),      # channel 8
+    "servo7": servo.Servo(pca.channels[9]),      # channel 9
+    "servo4": servo.Servo(pca.channels[10]),     # channel 10
+    "servo3": servo.Servo(pca.channels[11]),     # channel 11
+    "servo5": servo.Servo(pca.channels[12]),     # channel 12
+    "servo6": servo.Servo(pca.channels[13]),      # channel 13
+    "head": servo.Servo(pca.channels[14])      # channel 14
 }
-
-# Initialize all servos
-servo_dict["left_wing"] = servo.Servo(pca.channels[0])
-servo_dict["right_wing"] = servo.Servo(pca.channels[1])
-servo_dict["servo11"] = servo.Servo(pca.channels[2])
-servo_dict["servo12"] = servo.Servo(pca.channels[3])
-servo_dict["servo9"] = servo.Servo(pca.channels[4])
-servo_dict["servo1"] = servo.Servo(pca.channels[5])
-servo_dict["servo10"] = servo.Servo(pca.channels[6])
-servo_dict["servo2"] = servo.Servo(pca.channels[7])
-servo_dict["servo8"] = servo.Servo(pca.channels[8])
-servo_dict["servo7"] = servo.Servo(pca.channels[9])
-servo_dict["servo4"] = servo.Servo(pca.channels[10])
-servo_dict["servo3"] = servo.Servo(pca.channels[11])
-servo_dict["servo5"] = servo.Servo(pca.channels[12])
-servo_dict["servo6"] = servo.Servo(pca.channels[13])
 
 # Function to set angle for a specific servo by name
 def set_servo_by_name(servo_name, angle):
@@ -55,6 +40,22 @@ def set_servo_by_name(servo_name, angle):
             servo_dict[servo_name].angle = angle
             return True
     return False
+
+# Function to move two servos at the same time
+def move_three_servos(servo_name1, angle1, servo_name2, angle2, servo_name3, angle3):
+    
+    if servo_name1 in servo_dict and servo_dict[servo_name1] is not None:
+        if 0 <= angle1 <= 180:
+            servo_dict[servo_name1].angle = angle1
+            
+    if servo_name2 in servo_dict and servo_dict[servo_name2] is not None:
+        if 0 <= angle2 <= 180:
+            servo_dict[servo_name2].angle = angle2
+            
+    if servo_name3 in servo_dict and servo_dict[servo_name3] is not None:
+        if 0 <= angle3 <= 180:
+            servo_dict[servo_name3].angle = angle3
+            
 
 # Function to move wing servos in opposite directions
 def move_wings(angle):
@@ -90,23 +91,9 @@ try:
 #     set_servo_by_name("servo1", 90)  # Back to center
     
     # Detach all servos (stop sending signal)
-    set_servo_by_name("servo11", 0) # servo angle
+    move_three_servos("head", 10, "servo5", 10, "servo9", 170)
     time.sleep(1)
-    set_servo_by_name("servo9", 0) # servo angle
-    time.sleep(1)
-    set_servo_by_name("servo7", 0) # servo angle
-    time.sleep(1)
-    set_servo_by_name("servo5", 0) # servo angle
-    time.sleep(1)
-    set_servo_by_name("servo3", 0) # servo angle
-    time.sleep(1)
-    set_servo_by_name("servo1", 0) # servo angle
-    time.sleep(1)
-    
-    for servo_name in servo_dict:
-        if servo_dict[servo_name] is not None:
-            servo_dict[servo_name].angle = None
-            
+  
 except KeyboardInterrupt:
     print("Program stopped")
     for servo_name in servo_dict:
