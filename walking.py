@@ -110,6 +110,87 @@ def move_wings(angle):
         return True
     return False
 
+def rest_pos_servos(servo_name1, angle1, servo_name2, angle2):
+    
+    if servo_name1 in servo_dict and servo_dict[servo_name1] is not None:
+        if 0 <= angle1 <= 180:
+            servo_dict[servo_name1].angle = angle1
+            
+    if servo_name2 in servo_dict and servo_dict[servo_name2] is not None:
+        if 0 <= angle2 <= 180:
+            servo_dict[servo_name2].angle = angle2
+            
+            
+def robot_rest():
+    print("robot resetting")
+    rest_pos_servos("servo1", 90, "servo2", 0)
+    rest_pos_servos("servo3", 90, "servo4", 0)
+    rest_pos_servos("servo5", 90, "servo6", 0)
+    rest_pos_servos("servo7", 90, "servo8", 0)
+    rest_pos_servos("servo9", 90, "servo10", 0)
+    rest_pos_servos("servo11", 90, "servo12", 0)
+    time.sleep(20)
+    
+def move_reset():
+    rest_pos_servos("servo1", 90, "servo2", 0)
+    rest_pos_servos("servo3", 90, "servo4", 0)
+    rest_pos_servos("servo5", 90, "servo6", 0)
+    rest_pos_servos("servo7", 90, "servo8", 0)
+    rest_pos_servos("servo9", 90, "servo10", 0)
+    rest_pos_servos("servo11", 90, "servo12", 0)
+    time.sleep(20)
+    
+def servo_test(servo_name1, angle1, servo_name2, angle2, servo_name3, angle3, servo_name4, angle4, servo_name5, angle5, servo_name6, angle6,
+               servo_name7, angle7, servo_name8, angle8, servo_name9, angle9, servo_name10, angle10, servo_name11, angle11, servo_name12, angle12):
+    
+    if servo_name1 in servo_dict and servo_dict[servo_name1] is not None:
+        if 0 <= angle1 <= 180:
+            servo_dict[servo_name1].angle = angle1
+            
+    if servo_name2 in servo_dict and servo_dict[servo_name2] is not None:
+        if 0 <= angle2 <= 180:
+            servo_dict[servo_name2].angle = angle2
+            
+    if servo_name3 in servo_dict and servo_dict[servo_name3] is not None:
+        if 0 <= angle3 <= 180:
+            servo_dict[servo_name3].angle = angle3
+            
+    if servo_name4 in servo_dict and servo_dict[servo_name4] is not None:
+        if 0 <= angle4 <= 180:
+            servo_dict[servo_name4].angle = angle4
+            
+    if servo_name5 in servo_dict and servo_dict[servo_name5] is not None:
+        if 0 <= angle5 <= 180:
+            servo_dict[servo_name5].angle = angle5
+            
+    if servo_name6 in servo_dict and servo_dict[servo_name6] is not None:
+        if 0 <= angle6 <= 180:
+            servo_dict[servo_name6].angle = angle6
+
+    if servo_name7 in servo_dict and servo_dict[servo_name7] is not None:
+        if 0 <= angle7 <= 180:
+            servo_dict[servo_name7].angle = angle7
+            
+    if servo_name8 in servo_dict and servo_dict[servo_name8] is not None:
+        if 0 <= angle8 <= 180:
+            servo_dict[servo_name8].angle = angle8
+            
+    if servo_name9 in servo_dict and servo_dict[servo_name9] is not None:
+        if 0 <= angle9 <= 180:
+            servo_dict[servo_name9].angle = angle9
+            
+    if servo_name10 in servo_dict and servo_dict[servo_name10] is not None:
+        if 0 <= angle10 <= 180:
+            servo_dict[servo_name10].angle = angle10
+            
+    if servo_name11 in servo_dict and servo_dict[servo_name11] is not None:
+        if 0 <= angle11 <= 180:
+            servo_dict[servo_name11].angle = angle11
+            
+    if servo_name12 in servo_dict and servo_dict[servo_name12] is not None:
+        if 0 <= angle12 <= 180:
+            servo_dict[servo_name12].angle = angle12
+            
 # try:
 #     print("Testing I2C connection to PCA9685...")
 #     pca.frequency = 50
@@ -141,27 +222,56 @@ def move_wings(angle):
 #     right_servos("head", 10, "servo5", 10, "servo9", 170)
 #     time.sleep(1)
   
-  
+def starting_movement():
+    print("setting position for movement")
+    servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "serv10", 0, "servo12", 0, "servo1", 150, "servo3", 30, "servo5", 90, "servo7", 150, "servo9", 30, "servo11", 90) # position 0
+    
 def move_forward():
-    left_body_servos("servo1", 170, "servo5", 10, "servo9", 170)
-    time.step(0.5)
-    right_joint_servos("servo4", 170, "servo8", 10, "servo12", 170)
-    time.step(0.5)
-    left_body_servos("servo1", 10, "servo5", 170, "servo9", 10)
-    time.step(0.5)
-    right_joint_servos("servo1", 170, "servo5", 10, "servo9", 170)
-    time.step(0.5)
-    
-    right_body_servos("servo3", 170, "servo7", 10, "servo11", 170)
-    time.step(0.5)
-    left_joint_servos("servo2", 170, "servo6", 10, "servo10", 170)
-    time.step(0.5)
-    right_body_servos("servo3", 10, "servo7", 170, "servo11", 10)
-    time.step(0.5)
-    left_joint_servos("servo2", 170, "servo6", 10, "servo10", 170)
-    time.step(0.5)    
+    test = 1
+    while (test == 1):
+        print("moving forward")
+        time.sleep(0.5)
+        servo_test("servo2", 180, "servo4", 0, "servo6", 180, "servo8", 0, "serv10", 180, "servo12", 0, "servo1", 150, "servo3", 0, "servo5", 90, "servo7", 30, "servo9", 30, "servo11", 150) # position 1
+        time.sleep(0.5)
+#         servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "serv10", 0, "servo12", 0, "servo1", 150, "servo3", 0, "servo5", 90, "servo7", 30, "servo9", 30, "servo11", 150)# positition 2
+#         time.sleep(0.5)
+#         servo_test("servo2", 0, "servo4", 180, "servo6", 0, "servo8", 180, "serv10", 0, "servo12", 180, "servo1", 180, "servo3", 0, "servo5", 30, "servo7", 30, "servo9", 150, "servo11", 150) # position 3
+#         time.sleep(0.5)
+#         servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "serv10", 0, "servo12", 0, "servo1", 150, "servo3", 0, "servo5", 30, "servo7", 30, "servo9", 150, "servo11", 150) # position 4
+#         time.sleep(0.5)
+#         servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "serv10", 0, "servo12", 0, "servo1", 150, "servo3", 30, "servo5", 90, "servo7", 150, "servo9", 30, "servo11", 90) # position 5
+#         time.sleep(0.5)
     
     
+    
+#     servo_test("servo1", 10, "servo5", 130, "servo9", 10)
+#     time.sleep(0.5)
+#     servo_test("servo2", 0, "servo6", 0, "servo10", 0)
+#     time.sleep(0.5)
+#     servo_test("servo1", 130, "servo5", 10, "servo9", 130)
+#     time.sleep(0.5)
+#     
+#     servo_test("servo4", 130, "servo8", 130, "servo12", 130)
+#     time.sleep(2)
+#     servo_test("servo3", 130, "servo7", 10, "servo11", 130)
+#     time.sleep(2)
+#     servo_test("servo4", 0, "servo8", 0, "servo12", 0)
+#     time.sleep(2)
+#     servo_test("servo3", 10, "servo7", 130, "servo11", 10)
+#     time.sleep(2)    
+#     
+#right_joint_servos("servo8", 0, "servo10", 0, "servo12", 0)
+
+starting_movement()
+#move_forward()
+#robot_rest()
+
+# rest_pos_servos("servo10", 0, "servo11", 180)
+# time.sleep(1)
+# rest_pos_servos("servo10", 180, "servo11", 180)
+# time.sleep(1)
+#testing_servo()
+
 # except KeyboardInterrupt:
 #     print("Program stopped")
 #     for servo_name in servo_dict:
