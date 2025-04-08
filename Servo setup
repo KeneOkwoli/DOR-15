@@ -1,0 +1,12 @@
+Servos Setup
+
+MotorDriver VCC: 3v3 Pico
+		V+: VBUS(5V) Pico
+		GND - GND
+		SDA - GP20
+		SCL - GP21
+
+Channel 0 = Parallax
+Channel 1->12 = Servos
+Channel 13 = Left Wing
+Channel 14 = Right Wing
