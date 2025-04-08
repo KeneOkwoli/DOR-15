@@ -1,0 +1,15 @@
+import time
+import board
+import adafruit_hcsr04
+
+# Just the right sensor
+sonar = adafruit_hcsr04.HCSR04(trigger_pin=board.GP12, echo_pin=board.GP13)
+
+while True:
+    try:
+        dist = sonar.distance
+        print("Distance: {:.2f} cm".format(dist))
+    except RuntimeError as e:
+        print("Retrying:", e)
+    time.sleep(0.5)
+
