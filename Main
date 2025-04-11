@@ -215,17 +215,15 @@ def head_shaking_test(servo_name1, angle1):
             servo_dict[servo_name1].angle = angle1
                   
 def head_shaking():
-    test = 1
-    while (test == 1):
+    while True:
         print("head shaking")
-        head_shaking_test("parallax", 120) # Left
+        head_shaking_test("parallax", 80) # Left
         time.sleep(1)
-        head_shaking_test("parallax", 20) # Right
-        time.sleep(1)
+#         head_shaking_test("parallax", 20) # Right
+#         time.sleep(1)
 
 def optimal_direction():
-    test = 1
-    while (test == 1):
+    while True:
         head_shaking_test("parallax", 120) # Left
         time.sleep(1)
         left_pos = sonar.distance
@@ -237,9 +235,9 @@ def optimal_direction():
         
         if (left_pos > right_pos):
             turn_left()
-        else if (right_pos > left_pos):
+        elif (right_pos > left_pos):
             turn_right()
-        else
+        else:
             turn_left()
      
 def starting_movement():
@@ -247,8 +245,7 @@ def starting_movement():
     servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "serv10", 0, "servo12", 0, "servo1", 150, "servo3", 30, "servo5", 90, "servo7", 150, "servo9", 30, "servo11", 90) # position 0
     
 def move_forward():
-    test = 1
-    while (test == 1):
+    while True:
         print("moving forward")
         time.sleep(1)
         servo_test("servo2", 180, "servo4", 0, "servo6", 180, "servo8", 0, "servo10", 180, "servo12", 0, "servo1", 150, "servo3", 0, "servo5", 90, "servo7", 30, "servo9", 30, "servo11", 150) # position 1
@@ -264,8 +261,7 @@ def move_forward():
 
 
 def move_forward_test():
-    test = 1
-    while (test == 1):
+    while True:
         servo_test("servo2", 180, "servo4", 0, "servo6", 180, "servo8", 0, "serv10", 180, "servo12", 0, "servo1", 90, "servo3", 30, "servo5", 150, "servo7", 90, "servo9", 30, "servo11", 150) # position 1
         time.sleep(1)
         servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "serv10", 0, "servo12", 0, "servo1", 90, "servo3", 30, "servo5", 150, "servo7", 90, "servo9", 30, "servo11", 150) # position 2
@@ -275,31 +271,46 @@ def move_forward_test():
         servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "serv10", 0, "servo12", 0, "servo1", 150, "servo3", 150, "servo5", 30, "servo7", 150, "servo9", 150, "servo11", 30) # position 4
         time.sleep(1)
       
-
+def turn_right():
+    while True:
+        servo_test("servo2", 180, "servo4", 0, "servo6", 180, "servo8", 0, "servo10", 180, "servo12", 0, "servo1", 30, "servo3", 150, "servo5", 30, "servo7", 150, "servo9", 30, "servo11", 150) # position 1
+        time.sleep(1)
+        servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "servo10", 0, "servo12", 0, "servo1", 30, "servo3", 150, "servo5", 30, "servo7", 150, "servo9", 30, "servo11", 150) # position 2
+        time.sleep(1)
+        servo_test("servo2", 0, "servo4", 180, "servo6", 0, "servo8", 180, "servo10", 0, "servo12", 180, "servo1", 150, "servo3", 30, "servo5", 150, "servo7", 30, "servo9", 150, "servo11", 30) # position 3
+        time.sleep(1)
+        servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "servo10", 0, "servo12", 0, "servo1", 150, "servo3", 30, "servo5", 150, "servo7", 30, "servo9", 150, "servo11", 30) # position 4
+        time.sleep(1) 
+        
+def turn_left():
+    while True:
+        servo_test("servo2", 180, "servo4", 0, "servo6", 180, "servo8", 0, "servo10", 180, "servo12", 0, "servo1", 150, "servo3", 30, "servo5", 150, "servo7", 30, "servo9", 150, "servo11", 30) # position 1
+        time.sleep(1)
+        servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "servo10", 0, "servo12", 0, "servo1", 150, "servo3", 30, "servo5", 150, "servo7", 30, "servo9", 150, "servo11", 30) # position 2
+        time.sleep(1)
+        servo_test("servo2", 0, "servo4", 180, "servo6", 0, "servo8", 180, "servo10", 0, "servo12", 180, "servo1", 30, "servo3", 150, "servo5", 30, "servo7", 150, "servo9", 30, "servo11", 150) # position 3
+        time.sleep(1)
+        servo_test("servo2", 0, "servo4", 0, "servo6", 0, "servo8", 0, "servo10", 0, "servo12", 0, "servo1", 30, "servo3", 150, "servo5", 30, "servo7", 150, "servo9", 30, "servo11", 150) # position 4
+        time.sleep(1)
+        
 # alpha = 0.2
 # ema = None
 # 
 # # Main loop
 # while True:
-#     try:
-#         # Read current light level from sensor
-#         current_light = light_sensor.lux
-#         
+#     # Read current light level from sensor
+#     current_light = light_sensor.lux
 # 
-#         # Calculate EMA
-#         if ema is None:
-#             ema = current_light  # Initialise EMA with first reading
-#         else:
-#             ema = alpha * current_light + (1 - alpha) * ema
-#         
-#         print("ema = ", ema)
-#         print("light = ", current_light)
-#             
-#         time.sleep(1)
-#             
-#     except Exception as e:
-#         print("Error:", e)
-#         time.sleep(2)
+#     # Calculate EMA
+#     if ema is None:
+#         ema = current_light  # Initialise EMA with first reading
+#     else:
+#         ema = alpha * current_light + (1 - alpha) * ema
+# 
+#     print("ema = ", ema)
+#     print("light = ", current_light)
+# 
+#     time.sleep(1)
             
 # ## Main loop cases:
 # while (current_light > threshold || object_avoidance == false || pred_detection() == False):
@@ -321,4 +332,5 @@ def move_forward_test():
 #move_forward()
 #move_forward_test()
 #robot_rest()
-#head_shaking()
+head_shaking()
+
