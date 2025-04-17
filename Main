@@ -22,6 +22,7 @@ pca.frequency = 50  # Set the PWM frequency to 50Hz
 
 # Global to obtain ultrasonic value
 sonar = adafruit_hcsr04.HCSR04(trigger_pin=board.GP12, echo_pin=board.GP13) # Right sensor
+Dist = sonar.distance
 
 # Global to obtain light sensor value (Needed for pseudocode)
 # ema = None
@@ -169,22 +170,23 @@ def head_shaking():
 
 # Chooses a turning direction based on which side is more open, helping the robot navigate around obstacles
 def optimal_direction():
-    while True:
-        head_shaking_test("parallax", 120) # Left
-        time.sleep(1)
-        left_pos = sonar.distance
-        time.sleep(1)
-        head_shaking_test("parallax", 20) # Right
-        time.sleep(1)
-        right_pos = sonar.distance
-        time.sleep(1)
-        
-        if (left_pos > right_pos):
-            turn_left()
-        elif (right_pos > left_pos):
-            turn_right()
-        else:
-            turn_left()
+   global Dist  # Access the global variable
+   while Dist <= 20:
+       head_shaking_test("parallax", 120)
+       time.sleep(1)
+       left_pos = sonar.distance
+       time.sleep(1)
+       head_shaking_test("parallax", 20)
+       time.sleep(1)
+       right_pos = sonar.distance
+       time.sleep(1)
+       if left_pos > right_pos:
+           turn_left()
+       elif right_pos > left_pos:
+           turn_right()
+       else:
+           turn_left()
+       Dist = sonar.distance
 
 # Continuously reads light sensor data and calculates an exponential moving average (EMA)
 def check_light():
