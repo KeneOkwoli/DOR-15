@@ -212,6 +212,9 @@ def check_light():
 #     global ema
 # 
 #     while True:
+#         head_shaking_test("parallax", 70) # Check forward
+#         time.sleep(1)
+#         forward_light = ema
 #         head_shaking_test("parallax", 120) # Check left
 #         time.sleep(1)
 #         left_light = ema
@@ -221,12 +224,14 @@ def check_light():
 #         right_light = ema
 #         time.sleep(1)
 #         
-#         if (left_light > right_light):
-#             turn_left()
-#         elif (right_light > left_light):
-#             turn_right()
-#         else:
-#             walk_forward()
+#  # Search for highest concentration of light on left
+#  if  ((left_light - 20) > forward_light) && ((left_light - 20) > right_light)):
+#  	      turn_left()
+#  # Search for highest concentration of light on right
+#  elif  ((right_light - 20) > forward_light) && ((right_light - 20) > left_light)):
+#           turn_right()
+#  else:
+#  	      walk_forward()
 
 # Function for positioning robot ready to move
 def starting_movement():
