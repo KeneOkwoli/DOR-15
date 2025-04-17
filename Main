@@ -279,14 +279,14 @@ def turn_left():
 # MAIN LOOP
             
 # Main loop cases:
-# while (current_light > threshold || object_avoidance == false || pred_detection() == False):
+# while (current_light > threshold || object_avoidance() == false || pred_detection() == False):
 #     if (current_light < threshold && pred_detection() == True):
 #         pred_response()
-#     if (current_light < threshold && objectavoidance == True):
-#         objectavoid()     
+#     if (current_light < threshold && object_avoidance() == True):
+#         optimal_direction()    
 #     if (current_light < threshold):
-#         checklight()
-#     if (object_avoidance == True):
+#         light_direction()
+#     if (object_avoidance() == True):
 #         optimal_direction()
 #     if (pred_detection() == True):
 #         pred_response()
