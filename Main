@@ -287,9 +287,9 @@ def turn_left():
 #     if (current_light < threshold):
 #         checklight()
 #     if (object_avoidance == True):
-#         objectavoid() # gets average ultrasonic values then turns head left and right to get their average values
+#         optimal_direction()
 #     if (pred_detection() == True):
-#         predresponse()# heah shaking and wings
+#         pred_response()
 #     if (current_light > threshold && object_avoidance == false && pred_detection() == False)
 #         walk_forward() # Not implemented - used to complete pseudocode logic 
         
