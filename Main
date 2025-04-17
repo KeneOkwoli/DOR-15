@@ -292,5 +292,7 @@ def turn_left():
 #starting_movement()
 #move_forward()
 #robot_rest()
+#turn_right()
+#turn_left()
 #head_shaking()
 
