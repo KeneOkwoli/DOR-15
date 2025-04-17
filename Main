@@ -293,7 +293,7 @@ def turn_left():
 #     if (pred_detection() == True):
 #         pred_response()
 #     if (current_light > threshold && object_avoidance == false && pred_detection() == False)
-#         walk_forward() # Not implemented - used to complete pseudocode logic 
+#         move_forward()
         
 # Individual functions 
 #starting_movement()
